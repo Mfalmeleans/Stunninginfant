@@ -207,6 +207,8 @@ export const sections: SectionShell[] = [
  */
 export const contactLinks = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
+  phone: null,
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? null,
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? null,
+  socials: [] as { label: string; url: string }[],
 } as const;

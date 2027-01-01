@@ -11,6 +11,9 @@
   --color-surface-2: #15151d;
   --color-ink: #f2f0ea;
   --color-ink-dim: #bdbab3;
+  /* Small print: labels, card detail, footer. Lighter than ink-dim so it
+     still reads at 10-12px. */
+  --color-ink-soft: #d6d3cc;
   --color-hairline: rgba(242, 240, 234, 0.12);
   --color-violet: #7c5cff;
   --color-violet-deep: #5b3ee0;

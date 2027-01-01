@@ -263,7 +263,7 @@ export default async function Home() {
         )}
 
         <footer className="relative z-10 border-t border-hairline">
-          <div className="shell flex flex-col gap-4 py-10 text-[12px] text-ink-dim sm:flex-row sm:items-center sm:justify-between">
+          <div className="shell flex flex-col gap-4 py-10 text-[12px] text-ink-soft sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {site.owner} · {site.name}
             </p>

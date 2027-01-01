@@ -19,7 +19,7 @@ export default function ExperienceSection({
               key={`${milestone.period}-${milestone.title}`}
               className="grid gap-3 border-b border-hairline py-7 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-8"
             >
-              <p className="text-[11px] uppercase tracking-[0.2em] text-ink-dim">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-ink-soft">
                 {milestone.period}
               </p>
               <div>
@@ -28,7 +28,7 @@ export default function ExperienceSection({
                   <p className="mt-1 text-[12.5px] text-violet">{milestone.organisation}</p>
                 ) : null}
                 {milestone.detail ? (
-                  <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-ink-dim">
+                  <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-ink-soft">
                     {milestone.detail}
                   </p>
                 ) : null}

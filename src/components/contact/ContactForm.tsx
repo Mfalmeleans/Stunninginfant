@@ -15,14 +15,20 @@ const DEFAULT_SERVICES = [
 const initialEnquiryState: EnquiryState = { status: "idle", message: "", errors: {} };
 
 const field =
-  "mt-2 w-full rounded-xl border border-hairline bg-surface px-4 py-3 text-[14px] text-ink outline-none transition-colors placeholder:text-ink-dim/60 focus:border-violet/60";
+  "mt-2 w-full rounded-xl border border-hairline bg-surface px-4 py-3 text-[14px] text-ink outline-none transition-colors placeholder:text-ink-soft/70 focus:border-violet/60";
 
 export default function ContactForm({
   services = DEFAULT_SERVICES,
   contactLinks = contactLinksFallback,
 }: {
   services?: string[];
-  contactLinks?: { email: string | null; whatsapp: string | null; linkedin: string | null };
+  contactLinks?: {
+    email: string | null;
+    phone?: string | null;
+    whatsapp: string | null;
+    linkedin: string | null;
+    socials?: { label: string; url: string }[];
+  };
 } = {}) {
   const [state, formAction, pending] = useActionState(submitEnquiry, initialEnquiryState);
   const formRef = useRef<HTMLFormElement>(null);
@@ -34,12 +40,17 @@ export default function ContactForm({
     if (state.status === "success") formRef.current?.reset();
   }, [state.status]);
 
+  const socials = contactLinks.socials ?? [];
+  const hasDirectLine = Boolean(
+    contactLinks.email || contactLinks.phone || contactLinks.whatsapp || contactLinks.linkedin || socials.length,
+  );
+
   return (
     <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
       <form ref={formRef} action={formAction} noValidate className="max-w-[640px]">
         <div className="grid gap-6 sm:grid-cols-2">
           <label className="block">
-            <span className="text-[10px] uppercase tracking-[0.24em] text-ink-dim">Name</span>
+            <span className="text-[10px] uppercase tracking-[0.24em] text-ink-soft">Name</span>
             <input
               name="name"
               type="text"
@@ -58,7 +69,7 @@ export default function ContactForm({
           </label>
 
           <label className="block">
-            <span className="text-[10px] uppercase tracking-[0.24em] text-ink-dim">Email</span>
+            <span className="text-[10px] uppercase tracking-[0.24em] text-ink-soft">Email</span>
             <input
               name="email"
               type="email"
@@ -77,7 +88,7 @@ export default function ContactForm({
           </label>
 
           <label className="block">
-            <span className="text-[10px] uppercase tracking-[0.24em] text-ink-dim">
+            <span className="text-[10px] uppercase tracking-[0.24em] text-ink-soft">
               Organisation <span className="normal-case tracking-normal">(optional)</span>
             </span>
             <input
@@ -90,7 +101,7 @@ export default function ContactForm({
           </label>
 
           <label className="block">
-            <span className="text-[10px] uppercase tracking-[0.24em] text-ink-dim">Service required</span>
+            <span className="text-[10px] uppercase tracking-[0.24em] text-ink-soft">Service required</span>
             <select
               name="service"
               required
@@ -117,7 +128,7 @@ export default function ContactForm({
         </div>
 
         <label className="mt-6 block">
-          <span className="text-[10px] uppercase tracking-[0.24em] text-ink-dim">Project details</span>
+          <span className="text-[10px] uppercase tracking-[0.24em] text-ink-soft">Project details</span>
           <textarea
             name="details"
             rows={5}
@@ -164,9 +175,11 @@ export default function ContactForm({
       </form>
 
       <aside className="space-y-6 border-t border-hairline pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-        <p className="text-[13.5px] leading-relaxed text-ink-dim">
-          Prefer a direct line? Use whichever suits you. Every enquiry is read personally.
-        </p>
+        {hasDirectLine ? (
+          <p className="text-[13.5px] leading-relaxed text-ink/85">
+            Prefer a direct line? Use whichever suits you. Every enquiry is read personally.
+          </p>
+        ) : null}
         {contactLinks.email && (
           <a
             href={`mailto:${contactLinks.email}`}
@@ -185,6 +198,14 @@ export default function ContactForm({
             WhatsApp
           </a>
         )}
+        {contactLinks.phone && (
+          <a
+            href={`tel:${contactLinks.phone.replace(/\s+/g, "")}`}
+            className="block text-[13px] text-ink transition-colors hover:text-violet"
+          >
+            {contactLinks.phone}
+          </a>
+        )}
         {contactLinks.linkedin && (
           <a
             href={contactLinks.linkedin}
@@ -194,6 +215,22 @@ export default function ContactForm({
           >
             LinkedIn
           </a>
+        )}
+        {socials.length > 0 && (
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t border-hairline pt-5">
+            {socials.map((social) => (
+              <li key={`${social.label}-${social.url}`}>
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="text-[13px] text-ink/85 transition-colors hover:text-violet"
+                >
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
       </aside>
     </div>

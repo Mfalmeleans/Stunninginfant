@@ -81,8 +81,10 @@ export type SiteContent = {
 
 export type ContactDestinations = {
   email: string | null;
+  phone: string | null;
   whatsapp: string | null;
   linkedin: string | null;
+  socials: { label: string; url: string }[];
 };
 
 const ENQUIRY_OPTIONS_FALLBACK = [
@@ -211,10 +213,17 @@ export async function getContactDestinations(): Promise<ContactDestinations> {
 
   const payload = await payloadClient();
   const settings: any = await payload.findGlobal({ slug: "site-settings", depth: 0 }).catch(() => null);
+  const socials = Array.isArray(settings?.socials)
+    ? settings.socials
+        .map((row: any) => ({ label: String(row?.label ?? "").trim(), url: String(row?.url ?? "").trim() }))
+        .filter((row: { label: string; url: string }) => row.label && row.url)
+    : [];
   return {
     email: settings?.email ?? process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
+    phone: settings?.phone ?? null,
     whatsapp: settings?.whatsapp ?? process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? null,
     linkedin: settings?.linkedin ?? process.env.NEXT_PUBLIC_LINKEDIN_URL ?? null,
+    socials,
   };
 }
 

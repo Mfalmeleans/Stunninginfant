@@ -27,7 +27,7 @@ export default function CredibilitySection({
                   “{testimonial.quote}”
                 </blockquote>
                 {testimonial.name || testimonial.role ? (
-                  <figcaption className="mt-5 text-[12px] text-ink-dim">
+                  <figcaption className="mt-5 text-[12px] text-ink-soft">
                     <span className="text-ink">{testimonial.name}</span>
                     {testimonial.role ? ` · ${testimonial.role}` : ""}
                   </figcaption>
@@ -39,7 +39,7 @@ export default function CredibilitySection({
 
         {partners.length > 0 ? (
           <div className="mt-12 border-t border-hairline pt-8">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-ink-dim">Worked with</p>
+            <p className="text-[10px] uppercase tracking-[0.22em] text-ink-soft">Worked with</p>
             <ul className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-6">
               {partners.map((partner) => (
                 <li key={partner.name}>
@@ -76,7 +76,7 @@ export default function CredibilitySection({
 
         {certifications.length > 0 ? (
           <div className="mt-12 border-t border-hairline pt-8">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-ink-dim">Certifications</p>
+            <p className="text-[10px] uppercase tracking-[0.22em] text-ink-soft">Certifications</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {certifications.map((certification) => (
                 <li key={`${certification.name}-${certification.year}`} className="text-[13px]">

@@ -53,6 +53,28 @@ const after2 = await upload("tana-river-awards.png", "Placeholder after image");
 
 const home = await payload.findGlobal({ slug: "home-page" });
 
+// Sample contact details, replaced from Admin > Site settings before launch.
+const settings = await payload.findGlobal({ slug: "site-settings" });
+await payload.updateGlobal({
+  slug: "site-settings",
+  data: {
+    ...Object.fromEntries(
+      Object.entries(settings ?? {}).filter(
+        ([key]) => !["id", "createdAt", "updatedAt", "globalType"].includes(key),
+      ),
+    ),
+    email: "hello@stunninginfant.com",
+    phone: "+254 700 000 000",
+    whatsapp: "254700000000",
+    linkedin: "https://www.linkedin.com/in/stunninginfant",
+    socials: [
+      { label: "Instagram", url: "https://instagram.com/stunninginfant" },
+      { label: "X", url: "https://x.com/stunninginfant" },
+      { label: "Behance", url: "https://behance.net/stunninginfant" },
+    ],
+  },
+});
+
 await payload.updateGlobal({
   slug: "home-page",
   data: {

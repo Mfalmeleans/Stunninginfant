@@ -65,7 +65,7 @@ export default function BeforeAfterSlider({ comparison }: { comparison: Comparis
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="text-[15px] font-semibold tracking-[-0.01em]">{comparison.title}</h3>
         {comparison.conceptLabel ? (
-          <span className="text-[10px] uppercase tracking-[0.22em] text-ink-dim">
+          <span className="text-[10px] uppercase tracking-[0.22em] text-ink-soft">
             {comparison.conceptLabel}
           </span>
         ) : null}
@@ -133,7 +133,7 @@ export default function BeforeAfterSlider({ comparison }: { comparison: Comparis
       </div>
 
       {comparison.before.note || comparison.after.note ? (
-        <figcaption className="mt-4 grid gap-3 text-[12px] leading-relaxed text-ink-dim sm:grid-cols-2">
+        <figcaption className="mt-4 grid gap-3 text-[12px] leading-relaxed text-ink-soft sm:grid-cols-2">
           <p>{comparison.before.note}</p>
           <p className="sm:text-right">{comparison.after.note}</p>
         </figcaption>
