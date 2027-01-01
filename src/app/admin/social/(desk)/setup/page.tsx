@@ -16,6 +16,17 @@ const GROUPS: Array<{
     ],
   },
   {
+    title: "Infant — AI project assistant",
+    note: "Powers the chat behind Start a project. Without the Claude key the button falls back to the contact form.",
+    items: [
+      { key: "ANTHROPIC_API_KEY", why: "Claude API key for Infant. Unset means the chat stays off and the CTA scrolls to the contact form." },
+      { key: "INFANT_MODEL", why: "Optional. Pins a Claude model id; otherwise Infant picks the newest Sonnet the key can use." },
+      { key: "RESEND_API_KEY", why: "Sends the visitor a copy of their brief and alerts the studio inbox when a brief is saved." },
+      { key: "CONTACT_TO_EMAIL", why: "Studio inbox that receives new-brief alerts and replies to visitors." },
+      { key: "CONTACT_FROM_EMAIL", why: "Verified sender for Infant's emails, e.g. Stunning Infant <hello@yourdomain>." },
+    ],
+  },
+  {
     title: "Meta — Facebook Pages, Instagram, Threads",
     note: "One Meta app covers all three. App review and business verification gate the publishing scopes.",
     items: [

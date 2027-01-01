@@ -52,5 +52,6 @@ export const config = {
     "/api/social/threads/:path*",
     "/api/social/linkedin/:path*",
     "/api/social/export",
+    "/api/social/leads/:path*",
   ],
 };

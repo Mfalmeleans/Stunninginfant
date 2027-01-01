@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Syne } from "next/font/google";
 import "./globals.css";
+import InfantProvider from "@/components/infant/InfantProvider";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -41,7 +42,11 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${syne.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        <InfantProvider enabled={Boolean(process.env.ANTHROPIC_API_KEY?.trim())}>
+          {children}
+        </InfantProvider>
+      </body>
     </html>
   );
 }

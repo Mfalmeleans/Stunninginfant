@@ -6,6 +6,7 @@ import { signOut } from "../login/actions";
 
 const ITEMS = [
   { href: "/admin/social", label: "Overview", icon: "M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z" },
+  { href: "/admin/social/leads", label: "Leads", icon: "M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z" },
   { href: "/admin/social/queue", label: "Queue", icon: "M4 6h16M4 12h16M4 18h10" },
   { href: "/admin/social/channels", label: "Channels", icon: "M9 15l6-6M8 12l-2 2a3 3 0 004 4l2-2M16 12l2-2a3 3 0 00-4-4l-2 2" },
   { href: "/admin/social/insights", label: "Insights", icon: "M4 19V5M4 19h16M8 15l3-4 3 2 4-6" },

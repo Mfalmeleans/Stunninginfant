@@ -50,3 +50,40 @@ create table if not exists social_insights (
   captured_at  timestamptz not null default now(),
   primary key (network, day)
 );
+
+-- Infant, the project intake assistant on the public site. One lead row per
+-- conversation, built up by tool calls while the visitor confirms the brief;
+-- infant_messages keeps the plain-text transcript for the desk.
+create table if not exists infant_leads (
+  id                 uuid primary key default gen_random_uuid(),
+  session_id         text unique not null,
+  name               text,
+  email              text,
+  phone              text,
+  project_type       text,
+  summary            text,
+  requirements       jsonb not null default '[]'::jsonb,
+  budget_range       text,
+  timeline           text,
+  status             text not null default 'new',
+  proposal           jsonb,
+  call_requested     boolean not null default false,
+  call_slot          text,
+  call_note          text,
+  brief_emailed_at   timestamptz,
+  studio_notified_at timestamptz,
+  created_at         timestamptz not null default now(),
+  updated_at         timestamptz not null default now()
+);
+
+create index if not exists infant_leads_created on infant_leads (created_at desc);
+
+create table if not exists infant_messages (
+  id         bigserial primary key,
+  session_id text not null,
+  role       text not null check (role in ('user', 'assistant')),
+  content    text not null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists infant_messages_session on infant_messages (session_id, id);
