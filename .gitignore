@@ -47,3 +47,4 @@ media/
 
 # Payload CLI bundle
 .payload-build/
+backups/

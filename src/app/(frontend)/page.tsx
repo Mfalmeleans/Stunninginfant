@@ -6,6 +6,11 @@ import SiteNav from "@/components/nav/SiteNav";
 import ContactForm from "@/components/contact/ContactForm";
 import ProjectCarousel from "@/components/work/ProjectCarousel";
 import BeforeAfterSlider from "@/components/transformation/BeforeAfterSlider";
+import AboutSection from "@/components/sections/AboutSection";
+import ServicesSection from "@/components/sections/ServicesSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
+import LabSection from "@/components/sections/LabSection";
+import CredibilitySection from "@/components/sections/CredibilitySection";
 import type { Comparison } from "@/content/transformation";
 
 function ScrollCue() {
@@ -156,7 +161,12 @@ function WorkSection({
 }
 
 export default async function Home() {
-  const [{ site, nav, hero, sections, comparisons }, projects, contactLinks, options] = await Promise.all([
+  const [
+    { site, nav, hero, sections, comparisons, about, divisions, milestones, labItems, credibility },
+    projects,
+    contactLinks,
+    options,
+  ] = await Promise.all([
     getSiteContent(),
     getShowcase(),
     getContactDestinations(),
@@ -219,6 +229,19 @@ export default async function Home() {
               section={section}
               comparisons={comparisons}
             />
+          ) : section.id === "about" && about.bio.length > 0 ? (
+            <AboutSection key={section.id} section={section} about={about} />
+          ) : section.id === "services" && divisions.length > 0 ? (
+            <ServicesSection key={section.id} section={section} divisions={divisions} />
+          ) : section.id === "experience" && milestones.length > 0 ? (
+            <ExperienceSection key={section.id} section={section} milestones={milestones} />
+          ) : section.id === "lab" && labItems.length > 0 ? (
+            <LabSection key={section.id} section={section} items={labItems} />
+          ) : section.id === "credibility" &&
+            (credibility.testimonials.length > 0 ||
+              credibility.partners.length > 0 ||
+              credibility.certifications.length > 0) ? (
+            <CredibilitySection key={section.id} section={section} credibility={credibility} />
           ) : section.id === "contact" ? (
             <ContactSection
               key={section.id}

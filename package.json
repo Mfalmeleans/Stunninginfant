@@ -10,7 +10,8 @@
     "cms": "node scripts/payload-cli.mjs",
     "cms:types": "node scripts/payload-cli.mjs generate:types",
     "cms:migrate": "node scripts/payload-cli.mjs migrate",
-    "seed": "node --experimental-strip-types --env-file-if-exists=.env.local scripts/seed.mjs"
+    "seed": "node --experimental-strip-types --env-file-if-exists=.env.local scripts/seed.mjs",
+    "seed:preview": "node --experimental-strip-types --env-file-if-exists=.env.local scripts/preview/seed-preview.mjs"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.97.0",

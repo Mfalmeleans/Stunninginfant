@@ -1,5 +1,16 @@
 import type { SectionShell, ServiceGroup } from "@/content/site";
 import type { Comparison, ComparisonFrame } from "@/content/transformation";
+import type {
+  AboutContent,
+  Certification,
+  CredibilityContent,
+  LabItem,
+  LabStage,
+  Milestone,
+  Partner,
+  ServiceDivision,
+  Testimonial,
+} from "@/content/sections";
 import type { ProjectMedia, ShowcaseProject } from "@/content/projects";
 
 /**
@@ -165,4 +176,86 @@ export function toComparisons(home: Record<string, any> | null): Comparison[] {
       } satisfies Comparison;
     })
     .filter((row: Comparison | null): row is Comparison => Boolean(row));
+}
+
+// ---------------------------------------------------------------- sections
+
+const paragraphs = (value: unknown): string[] =>
+  typeof value === "string"
+    ? value
+        .split(/\n{2,}/)
+        .map((block) => block.trim())
+        .filter(Boolean)
+    : [];
+
+export function toAbout(home: Record<string, any> | null): AboutContent {
+  const group = home?.about ?? {};
+  return {
+    bio: paragraphs(group.bio),
+    portrait: toMedia(group.portrait),
+    cv: toMedia(group.cv),
+  };
+}
+
+export function toDivisions(home: Record<string, any> | null): ServiceDivision[] {
+  const rows = Array.isArray(home?.services?.divisions) ? home.services.divisions : [];
+  return rows
+    .map((division: any) => ({
+      title: text(division?.title) ?? "",
+      blurb: text(division?.blurb) ?? "",
+      items: Array.isArray(division?.items)
+        ? division.items
+            .map((item: any) => ({ title: text(item?.title) ?? "", detail: text(item?.detail) ?? "" }))
+            .filter((item: { title: string }) => item.title)
+        : [],
+    }))
+    .filter((division: ServiceDivision) => division.title);
+}
+
+export function toMilestones(home: Record<string, any> | null): Milestone[] {
+  const rows = Array.isArray(home?.experience?.milestones) ? home.experience.milestones : [];
+  return rows
+    .map((row: any) => ({
+      period: text(row?.period) ?? "",
+      title: text(row?.title) ?? "",
+      organisation: text(row?.organisation) ?? "",
+      detail: text(row?.detail) ?? "",
+    }))
+    .filter((row: Milestone) => row.title);
+}
+
+const STAGES: LabStage[] = ["idea", "prototype", "live"];
+
+export function toLabItems(home: Record<string, any> | null): LabItem[] {
+  const rows = Array.isArray(home?.lab?.items) ? home.lab.items : [];
+  return rows
+    .map((row: any) => ({
+      title: text(row?.title) ?? "",
+      stage: (STAGES.includes(row?.stage) ? row.stage : "idea") as LabStage,
+      detail: text(row?.detail) ?? "",
+      link: text(row?.link) ?? "",
+    }))
+    .filter((row: LabItem) => row.title);
+}
+
+export function toCredibility(home: Record<string, any> | null): CredibilityContent {
+  const group = home?.credibility ?? {};
+  const testimonials: Testimonial[] = (Array.isArray(group.testimonials) ? group.testimonials : [])
+    .filter((row: any) => row?.approved === true && text(row?.quote))
+    .map((row: any) => ({
+      quote: text(row?.quote) ?? "",
+      name: text(row?.name) ?? "",
+      role: text(row?.role) ?? "",
+    }));
+  const partners: Partner[] = (Array.isArray(group.partners) ? group.partners : [])
+    .map((row: any) => ({ name: text(row?.name) ?? "", logo: toMedia(row?.logo), url: text(row?.url) ?? "" }))
+    .filter((row: Partner) => row.name);
+  const certifications: Certification[] = (Array.isArray(group.certifications) ? group.certifications : [])
+    .map((row: any) => ({
+      name: text(row?.name) ?? "",
+      issuer: text(row?.issuer) ?? "",
+      year: text(row?.year) ?? "",
+    }))
+    .filter((row: Certification) => row.name);
+  return { testimonials, partners, certifications };
 }

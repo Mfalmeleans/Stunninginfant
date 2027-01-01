@@ -18,8 +18,26 @@ import {
   showcase as showcaseFallback,
   type ShowcaseProject,
 } from "@/content/projects";
-import { toComparisons, toProject, toSections, toServiceGroups } from "./map";
+import {
+  toAbout,
+  toComparisons,
+  toCredibility,
+  toDivisions,
+  toLabItems,
+  toMilestones,
+  toProject,
+  toSections,
+  toServiceGroups,
+} from "./map";
 import type { Comparison } from "@/content/transformation";
+import type {
+  AboutContent,
+  CredibilityContent,
+  LabItem,
+  Milestone,
+  ServiceDivision,
+} from "@/content/sections";
+import { emptyAbout, emptyCredibility } from "@/content/sections";
 
 /**
  * The one place the public site reads content.
@@ -54,6 +72,11 @@ export type SiteContent = {
   services: ServiceGroup[];
   sections: SectionShell[];
   comparisons: Comparison[];
+  about: AboutContent;
+  divisions: ServiceDivision[];
+  milestones: Milestone[];
+  labItems: LabItem[];
+  credibility: CredibilityContent;
 };
 
 export type ContactDestinations = {
@@ -122,6 +145,11 @@ export async function getSiteContent(): Promise<SiteContent> {
 
   const sections = home ? toSections(home as any, {}) : [];
   const comparisons = home ? toComparisons(home as any) : [];
+  const about = home ? toAbout(home as any) : emptyAbout;
+  const divisions = home ? toDivisions(home as any) : [];
+  const milestones = home ? toMilestones(home as any) : [];
+  const labItems = home ? toLabItems(home as any) : [];
+  const credibility = home ? toCredibility(home as any) : emptyCredibility;
   const services = home ? toServiceGroups((home as any)?.services?.divisions) : [];
 
   return {
@@ -131,6 +159,11 @@ export async function getSiteContent(): Promise<SiteContent> {
     services: services.length > 0 ? services : servicesFallback,
     sections: sections.length > 0 ? sections : sectionsFallback,
     comparisons,
+    about,
+    divisions,
+    milestones,
+    labItems,
+    credibility,
   };
 }
 
