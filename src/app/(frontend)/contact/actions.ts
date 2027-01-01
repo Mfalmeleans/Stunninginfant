@@ -3,6 +3,8 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import { headers } from "next/headers";
 import path from "node:path";
+import { getPayload } from "payload";
+import config from "@payload-config";
 
 export type EnquiryState = {
   status: "idle" | "success" | "error";
@@ -140,6 +142,50 @@ async function deliver(record: Enquiry): Promise<Delivery> {
   return { channel: "file" };
 }
 
+
+/**
+ * Every enquiry is written down before anything is delivered, so a mail outage
+ * costs a notification, never the enquiry itself. The record is then marked
+ * with what happened to the email.
+ */
+async function saveEnquiry(record: Enquiry, address: string): Promise<string | null> {
+  try {
+    const payload = await getPayload({ config });
+    const saved = await payload.create({
+      collection: "enquiries",
+      data: {
+        name: record.name,
+        email: record.email,
+        organisation: record.organisation ?? undefined,
+        service: record.service,
+        details: record.details,
+        status: "new",
+        delivery: "pending",
+        source: record.source,
+        receivedFrom: address,
+      },
+    });
+    return String(saved.id);
+  } catch (error) {
+    console.error("Could not save the enquiry", error);
+    return null;
+  }
+}
+
+async function markDelivery(id: string | null, delivery: "emailed" | "failed" | "pending", deliveryError?: string) {
+  if (!id) return;
+  try {
+    const payload = await getPayload({ config });
+    await payload.update({
+      collection: "enquiries",
+      id,
+      data: { delivery, ...(deliveryError ? { deliveryError: deliveryError.slice(0, 200) } : {}) },
+    });
+  } catch (error) {
+    console.error("Could not record the delivery result", error);
+  }
+}
+
 export async function submitEnquiry(
   _previous: EnquiryState,
   formData: FormData,
@@ -193,15 +239,28 @@ export async function submitEnquiry(
     source: "stunninginfant.contact",
   };
 
+  // Written down first: the enquiry exists even if the email never leaves.
+  const enquiryId = await saveEnquiry(record, address);
+
   try {
-    await deliver(record);
+    const sent = await deliver(record);
+    // Only a real send counts as emailed; a webhook or the local file leaves the
+    // record pending, with the reason written beside it.
+    await markDelivery(
+      enquiryId,
+      sent.channel === "email" ? "emailed" : "pending",
+      sent.channel === "email" ? undefined : `Delivered by ${sent.channel}, not by email`,
+    );
   } catch (error) {
     console.error("Enquiry delivery failed", error);
-    return {
-      status: "error",
-      message: "That did not send. Please email me directly instead, or try again in a moment.",
-      errors: {},
-    };
+    await markDelivery(enquiryId, "failed", error instanceof Error ? error.message : "Unknown error");
+    if (!enquiryId) {
+      return {
+        status: "error",
+        message: "That did not send. Please email me directly instead, or try again in a moment.",
+        errors: {},
+      };
+    }
   }
 
   return {

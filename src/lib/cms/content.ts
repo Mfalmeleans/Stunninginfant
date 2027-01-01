@@ -18,7 +18,8 @@ import {
   showcase as showcaseFallback,
   type ShowcaseProject,
 } from "@/content/projects";
-import { toProject, toSections, toServiceGroups } from "./map";
+import { toComparisons, toProject, toSections, toServiceGroups } from "./map";
+import type { Comparison } from "@/content/transformation";
 
 /**
  * The one place the public site reads content.
@@ -52,6 +53,7 @@ export type SiteContent = {
   hero: HeroContent;
   services: ServiceGroup[];
   sections: SectionShell[];
+  comparisons: Comparison[];
 };
 
 export type ContactDestinations = {
@@ -119,6 +121,7 @@ export async function getSiteContent(): Promise<SiteContent> {
       : { ...heroFallback, heading: [...heroFallback.heading] };
 
   const sections = home ? toSections(home as any, {}) : [];
+  const comparisons = home ? toComparisons(home as any) : [];
   const services = home ? toServiceGroups((home as any)?.services?.divisions) : [];
 
   return {
@@ -127,6 +130,7 @@ export async function getSiteContent(): Promise<SiteContent> {
     hero,
     services: services.length > 0 ? services : servicesFallback,
     sections: sections.length > 0 ? sections : sectionsFallback,
+    comparisons,
   };
 }
 

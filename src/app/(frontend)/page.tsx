@@ -5,6 +5,8 @@ import JourneyLayer from "@/components/journey/JourneyLayer";
 import SiteNav from "@/components/nav/SiteNav";
 import ContactForm from "@/components/contact/ContactForm";
 import ProjectCarousel from "@/components/work/ProjectCarousel";
+import BeforeAfterSlider from "@/components/transformation/BeforeAfterSlider";
+import type { Comparison } from "@/content/transformation";
 
 function ScrollCue() {
   return (
@@ -55,6 +57,37 @@ function Section({
               Placeholder · {pending}
             </p>
           ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TransformationSection({
+  section,
+  comparisons,
+}: {
+  section: SectionShell;
+  comparisons: Comparison[];
+}) {
+  return (
+    <section id={section.id} className="section-shell relative z-10">
+      <div className="shell">
+        <div className="max-w-2xl">
+          <p className="eyebrow flex items-center gap-3">
+            <span aria-hidden className="h-px w-8 bg-hairline" />
+            {section.label}
+          </p>
+          <h2 className="mt-6 text-[clamp(1.85rem,4vw,3rem)] leading-[1.04] tracking-[-0.02em]">
+            {section.title}
+          </h2>
+          <p className="mt-5 text-[15px] leading-relaxed text-ink-dim">{section.lede}</p>
+        </div>
+
+        <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-x-10">
+          {comparisons.map((comparison) => (
+            <BeforeAfterSlider key={comparison.title} comparison={comparison} />
+          ))}
         </div>
       </div>
     </section>
@@ -123,7 +156,7 @@ function WorkSection({
 }
 
 export default async function Home() {
-  const [{ site, nav, hero, sections }, projects, contactLinks, options] = await Promise.all([
+  const [{ site, nav, hero, sections, comparisons }, projects, contactLinks, options] = await Promise.all([
     getSiteContent(),
     getShowcase(),
     getContactDestinations(),
@@ -180,6 +213,12 @@ export default async function Home() {
         {sections.map((section, index) =>
           section.id === "work" ? (
             <WorkSection key={section.id} section={section} projects={projects} />
+          ) : section.id === "transformation" && comparisons.length > 0 ? (
+            <TransformationSection
+              key={section.id}
+              section={section}
+              comparisons={comparisons}
+            />
           ) : section.id === "contact" ? (
             <ContactSection
               key={section.id}

@@ -1,4 +1,5 @@
 import type { SectionShell, ServiceGroup } from "@/content/site";
+import type { Comparison, ComparisonFrame } from "@/content/transformation";
 import type { ProjectMedia, ShowcaseProject } from "@/content/projects";
 
 /**
@@ -127,4 +128,41 @@ export function toServiceGroups(divisions: any[] | null | undefined): ServiceGro
         : [],
     }))
     .filter((group) => group.title);
+}
+
+const frameOf = (row: any, fallback: string): ComparisonFrame | null => {
+  const media = toMedia(row?.image);
+  if (!media) return null;
+  return {
+    label: text(row?.label) ?? fallback,
+    note: text(row?.note) ?? "",
+    src: media.src,
+    alt: media.alt || text(row?.label) || fallback,
+    ...(media.width ? { width: media.width } : {}),
+    ...(media.height ? { height: media.height } : {}),
+  };
+};
+
+/**
+ * Before-and-after pairs for the transformation section. A pair without both
+ * images is dropped rather than rendered as a half-empty frame.
+ */
+export function toComparisons(home: Record<string, any> | null): Comparison[] {
+  const group = home?.transformation;
+  const rows = Array.isArray(group?.comparisons) ? group.comparisons : [];
+  const conceptLabel = text(group?.conceptLabel) ?? "";
+  return rows
+    .map((row: any) => {
+      const before = frameOf(row?.before, "Before");
+      const after = frameOf(row?.after, "After");
+      if (!before || !after) return null;
+      return {
+        title: text(row?.title) ?? "",
+        summary: text(row?.summary) ?? "",
+        conceptLabel,
+        before,
+        after,
+      } satisfies Comparison;
+    })
+    .filter((row: Comparison | null): row is Comparison => Boolean(row));
 }
