@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Proves a backup restores, without touching the live database.
 #
-#   DATABASE_URI=postgres://... ./scripts/ops/restore-test.sh backups/<stamp>
+#   DATABASE_URI=postgres://... ./scripts/ops/restore-test.sh ~/stunninginfant-backups/<stamp>
 #
 # Restores into a scratch database, compares row counts against the source,
 # then drops the scratch database.

@@ -48,3 +48,12 @@ media/
 # Payload CLI bundle
 .payload-build/
 backups/
+
+# Database dumps and backup archives: these belong outside the repository.
+*.sql
+*.sql.gz
+*.dump
+*.tar
+*.tar.gz
+*.tgz
+*.zip

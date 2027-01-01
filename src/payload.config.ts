@@ -15,6 +15,28 @@ const projectRoot = process.cwd();
 const srcDir = path.resolve(projectRoot, "src");
 
 /**
+ * Configuration the CMS cannot run without. A missing value used to fall
+ * through as an empty string, which surfaced much later as a vague Payload
+ * error or a confusing connection failure. Fail here instead, naming it.
+ *
+ * This runs wherever the config loads, including `next build`, because this
+ * app prerenders pages through Payload: a build without the secret is a build
+ * that cannot succeed, and it should say so plainly rather than half way
+ * through prerendering.
+ */
+function required(name: "PAYLOAD_SECRET" | "DATABASE_URI"): string {
+  const value = (process.env[name] ?? "").trim();
+  if (value !== "") return value;
+
+  throw new Error(
+    `Stunning Infant cannot start: ${name} is missing or empty. ` +
+      `The CMS needs it before it can serve a page or the admin. ` +
+      `Set it in .env for local work, or in the host environment for staging and production. ` +
+      `.env.example lists every variable the app expects.`
+  );
+}
+
+/**
  * Payload runs inside this same Next app, so the public site and the admin
  * share one deployment. Nothing here changes how the frontend renders: the
  * site reads through src/lib/cms, which maps documents onto the exact types
@@ -29,11 +51,11 @@ export default buildConfig({
   collections: [Users, Media, Projects, Enquiries],
   globals: [SiteSettings, HomePage],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET ?? "",
+  secret: required("PAYLOAD_SECRET"),
   typescript: { outputFile: path.resolve(srcDir, "payload-types.ts") },
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URI ?? "",
+      connectionString: required("DATABASE_URI"),
       // The database is local to the server and never exposed publicly.
       max: Number(process.env.DATABASE_POOL_MAX ?? 10),
     },
