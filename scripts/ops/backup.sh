@@ -42,6 +42,7 @@ dest="$dest_abs"
 
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 out="$dest/$stamp"
+mkdir -p "$out"
 
 pg_dump --format=custom --no-owner --no-privileges --file="$out/database.dump" "$DATABASE_URI"
 
