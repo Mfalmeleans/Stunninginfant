@@ -8,4 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - run: curl -fsS --max-time 60 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" https://stunninginfant.vercel.app/api/social/run
+      - name: Run /api/social/run
+        run: >-
+          curl -fsS --max-time 60 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+          https://stunninginfant.vercel.app/api/social/run
