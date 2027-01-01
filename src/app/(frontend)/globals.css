@@ -26,7 +26,9 @@
 
   /* Height of the fixed bar plus a little air. Section tops and in-page
      anchors both read this, so nothing ever lands under the nav. */
-  --nav-clearance: clamp(6.5rem, 13vh, 8rem);
+  /* The bar is 88px tall. Section anchors need the bar plus 24px of air,
+     so the floor is 112px and the ceiling is 128px on tall screens. */
+  --nav-clearance: clamp(7rem, 12vh, 8rem);
 }
 
 @layer base {
