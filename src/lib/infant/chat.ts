@@ -64,15 +64,10 @@ export function normalizeMessages(history: store.ChatMessage[]): Message[] {
 
 function friendlyModelError(error: unknown): string {
   if (error instanceof ModelError) {
-    if (error.status === 401 || error.status === 403) {
-      return "Infant's connection to Claude is not authorised right now. Please use the contact form and Macleans will reply directly.";
+    if (error.status === 429 || error.status === 529 || /overloaded/i.test(error.message)) {
+      return "Infant is getting a lot of requests right now. Please try again in a minute, or use the contact form below.";
     }
-    if (error.status === 429) {
-      return "Infant is getting a lot of requests right now. Please try again in a moment, or use the contact form.";
-    }
-    if (error.status === 400 && /credit|billing/i.test(error.message)) {
-      return "Infant's Claude account needs attention. Please use the contact form and Macleans will reply directly.";
-    }
+    return "Infant cannot reply right now. Please use the contact form and Macleans will reply directly.";
   }
   return "Infant could not finish that reply. Please try again, or use the contact form below.";
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { runInfantTurn, type InfantEvent } from "@/lib/infant/chat";
+import { ModelError } from "@/lib/infant/anthropic";
 
 const SESSION_PATTERN = /^[a-zA-Z0-9-]{8,64}$/;
 
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
         send({ t: "done" });
       } catch (error) {
         console.error("[infant] route failure", error);
-        send({ t: "error", v: "Infant could not finish that reply. Please try again, or use the contact form below." });
+        send({ t: "error", v: visitorMessage(error) });
       } finally {
         controller.close();
       }
@@ -71,4 +72,20 @@ export async function POST(request: Request) {
       "x-accel-buffering": "no",
     },
   });
+}
+
+/**
+ * Turn a model failure into something a visitor can act on. The real reason
+ * (billing, bad key, overload) stays in the server log, never in the reply.
+ */
+function visitorMessage(error: unknown): string {
+  const status = error instanceof ModelError ? error.status : 0;
+  const detail = error instanceof Error ? error.message : "";
+  if (status === 429 || status === 529 || /overloaded/i.test(detail)) {
+    return "Infant is getting a lot of requests right now. Please try again in a minute, or use the contact form below.";
+  }
+  if (status === 401 || status === 403 || status === 400) {
+    return "Infant cannot reply right now. Please use the contact form and Macleans will reply directly.";
+  }
+  return "Infant could not finish that reply. Please try again, or use the contact form below.";
 }
