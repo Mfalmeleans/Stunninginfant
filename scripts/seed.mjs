@@ -78,7 +78,9 @@ const homeData = {
 for (const key of SECTION_KEYS) {
   const copy = sectionCopy[key];
   if (!copy) continue;
-  homeData[key] = { label: copy.label, title: copy.title, lede: copy.lede };
+  // Merge, never replace: services already carries its divisions above, and a
+  // plain assignment here silently emptied the list.
+  homeData[key] = { ...(homeData[key] ?? {}), label: copy.label, title: copy.title, lede: copy.lede };
 }
 
 await payload.updateGlobal({ slug: "home-page", data: homeData });

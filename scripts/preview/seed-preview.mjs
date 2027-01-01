@@ -56,6 +56,12 @@ const home = await payload.findGlobal({ slug: "home-page" });
 await payload.updateGlobal({
   slug: "home-page",
   data: {
+    // Every untouched field is carried over: updateGlobal replaces the document.
+    ...Object.fromEntries(
+      Object.entries(home ?? {}).filter(
+        ([key]) => !["id", "createdAt", "updatedAt", "globalType", "sections"].includes(key),
+      ),
+    ),
     transformation: {
       ...(home?.transformation ?? {}),
       conceptLabel: "Placeholder demonstration",
@@ -76,7 +82,7 @@ await payload.updateGlobal({
     },
     about: {
       ...(home?.about ?? {}),
-      bio: "Placeholder biography paragraph one. Replace this in the admin with the real copy.\n\nPlaceholder biography paragraph two. Replace this in the admin with the real copy.",
+      bio: "Sample biography paragraph for layout only.\n\nA second sample paragraph, so the measure and spacing can be judged.",
     },
     experience: {
       ...(home?.experience ?? {}),
@@ -94,15 +100,10 @@ await payload.updateGlobal({
         { title: "Lab item three", stage: "live", detail: "What it is and why it is being explored.", link: "" },
       ],
     },
-    credibility: {
-      ...(home?.credibility ?? {}),
-      testimonials: [
-        { quote: "Placeholder testimonial text. Replace this with an approved quote from the admin.", name: "Client name", role: "Role, organisation", approved: true },
-        { quote: "Placeholder testimonial text. Only approved testimonials are published.", name: "Client name", role: "Role, organisation", approved: true },
-      ],
-      partners: [{ name: "Partner name" }, { name: "Partner name" }, { name: "Partner name" }],
-      certifications: [{ name: "Certification name", issuer: "Issuer", year: "20XX" }],
-    },
+
+    // Credibility stays empty on purpose: the section hides itself until real
+    // testimonials, partners or certifications are entered.
+    credibility: { testimonials: [], partners: [], certifications: [] },
   },
 });
 

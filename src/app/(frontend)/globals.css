@@ -10,7 +10,7 @@
   --color-surface: #101016;
   --color-surface-2: #15151d;
   --color-ink: #f2f0ea;
-  --color-ink-dim: #9c9a95;
+  --color-ink-dim: #bdbab3;
   --color-hairline: rgba(242, 240, 234, 0.12);
   --color-violet: #7c5cff;
   --color-violet-deep: #5b3ee0;
@@ -23,7 +23,7 @@
 
   /* Height of the fixed bar plus a little air. Section tops and in-page
      anchors both read this, so nothing ever lands under the nav. */
-  --nav-clearance: clamp(5rem, 10vh, 6.5rem);
+  --nav-clearance: clamp(6.5rem, 13vh, 8rem);
 }
 
 @layer base {
@@ -283,8 +283,10 @@
   }
 
   .still-backdrop {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 100svh;
+    overflow: hidden;
     display: grid;
     place-items: center;
     opacity: 0.5;

@@ -31,14 +31,12 @@ function Section({
   label,
   title,
   lede,
-  pending,
   index,
 }: {
   id: string;
   label: string;
   title: string;
   lede: string;
-  pending: string;
   index: number;
 }) {
   const flip = index % 2 === 1;
@@ -57,11 +55,7 @@ function Section({
             {title}
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-ink-dim">{lede}</p>
-          {pending ? (
-            <p className="mt-6 text-[11px] uppercase tracking-[0.18em] text-ink-dim/80">
-              Placeholder · {pending}
-            </p>
-          ) : null}
+
         </div>
       </div>
     </section>
@@ -173,6 +167,13 @@ export default async function Home() {
     getEnquiryOptions(),
   ]);
 
+  // A section with nothing real behind it does not appear at all.
+  const hasCredibility =
+    credibility.testimonials.length > 0 ||
+    credibility.partners.length > 0 ||
+    credibility.certifications.length > 0;
+  const visibleSections = sections.filter((section) => section.id !== "credibility" || hasCredibility);
+
   return (
     <>
       <JourneyLayer />
@@ -220,7 +221,7 @@ export default async function Home() {
           <ScrollCue />
         </section>
 
-        {sections.map((section, index) =>
+        {visibleSections.map((section, index) =>
           section.id === "work" ? (
             <WorkSection key={section.id} section={section} projects={projects} />
           ) : section.id === "transformation" && comparisons.length > 0 ? (
@@ -256,7 +257,6 @@ export default async function Home() {
               label={section.label}
               title={section.title}
               lede={section.lede}
-              pending={section.pending}
               index={index}
             />
           ),
