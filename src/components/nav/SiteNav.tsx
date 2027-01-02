@@ -3,14 +3,23 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { nav, site } from "@/content/site";
+import { nav as navStatic, site as siteStatic } from "@/content/site";
+import type { NavItem } from "@/content/site";
 import { useInfant } from "@/components/infant/InfantProvider";
 
-const sectionIds = nav
+const sectionIds = navStatic
   .map((item) => item.href.split("#")[1])
   .filter((id): id is string => Boolean(id));
 
-export default function SiteNav() {
+export default function SiteNav({
+  nav: navProp,
+  site: siteProp,
+}: {
+  nav?: NavItem[];
+  site?: { name: string; owner: string; role: string; location: string };
+} = {}) {
+  const nav = navProp && navProp.length > 0 ? navProp : navStatic;
+  const site = siteProp ?? siteStatic;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");

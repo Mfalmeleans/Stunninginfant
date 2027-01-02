@@ -22,7 +22,7 @@ export async function GET(request: Request) {
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown";
     return NextResponse.redirect(
-      new URL(`/admin/social?error=${encodeURIComponent(message)}`, origin),
+      new URL(`/desk?error=${encodeURIComponent(message)}`, origin),
     );
   }
 }

@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import { withPayload } from "@payloadcms/next/withPayload";
 
 const nextConfig: NextConfig = {
+  // The social desk moved off /admin so Payload can own it. Old links keep working.
+  async redirects() {
+    return [
+      { source: "/admin/social", destination: "/desk", permanent: false },
+      { source: "/admin/social/:path*", destination: "/desk/:path*", permanent: false },
+    ];
+  },
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
@@ -20,4 +28,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig);

@@ -111,7 +111,7 @@ export async function notifyStudio(lead: Lead): Promise<SendResult> {
     briefText(lead),
     "",
     `Saved: ${lead.createdAt}`,
-    "Open the desk to see the full conversation and the proposal draft: /admin/social/leads",
+    "Open the desk to see the full conversation and the proposal draft: /desk/leads",
   ].join("\n");
 
   return sendEmail({

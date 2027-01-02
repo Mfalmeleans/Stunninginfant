@@ -145,7 +145,7 @@ export function buildAlerts(input: {
       level: "high",
       title: "No database attached",
       body: "Set DATABASE_URL and run db/schema.sql. Until then the queue, the channels and these numbers have nowhere to live.",
-      href: "/admin/social/setup",
+      href: "/desk/setup",
       cta: "Open setup",
     });
     return alerts;
@@ -159,7 +159,7 @@ export function buildAlerts(input: {
         level: "high",
         title: `${channel.name} needs reconnecting`,
         body: "Its access token has expired, so posts to it will be skipped until it is connected again.",
-        href: "/admin/social/channels",
+        href: "/desk/channels",
         cta: "Reconnect",
       });
     } else if (days <= 7) {
@@ -167,7 +167,7 @@ export function buildAlerts(input: {
         level: "high",
         title: `${channel.name} token expires in ${days} ${days === 1 ? "day" : "days"}`,
         body: "Reconnect before then, or the worker will skip it once the token lapses.",
-        href: "/admin/social/channels",
+        href: "/desk/channels",
         cta: "Reconnect",
       });
     }
@@ -178,7 +178,7 @@ export function buildAlerts(input: {
       level: "high",
       title: `${input.failedDeliveries} ${input.failedDeliveries === 1 ? "delivery" : "deliveries"} failed in this period`,
       body: "Open the queue to read the network's own message and retry or cancel.",
-      href: "/admin/social/queue",
+      href: "/desk/queue",
       cta: "View queue",
     });
   }
@@ -188,7 +188,7 @@ export function buildAlerts(input: {
       level: "reminder",
       title: "No accounts connected yet",
       body: "Connect a Facebook Page, Instagram or Threads account before anything can publish.",
-      href: "/admin/social/channels",
+      href: "/desk/channels",
       cta: "Connect",
     });
   }
@@ -198,7 +198,7 @@ export function buildAlerts(input: {
       level: "reminder",
       title: "Nothing is scheduled",
       body: "The queue is empty. Compose the next post and it will go out on its own.",
-      href: "/admin/social/queue",
+      href: "/desk/queue",
       cta: "Compose",
     });
   }
@@ -208,7 +208,7 @@ export function buildAlerts(input: {
       level: "opportunity",
       title: "Audience insights have not been collected yet",
       body: "The daily collector reads followers, reach and engagement from each connected network. Run it once from the insights page.",
-      href: "/admin/social/insights",
+      href: "/desk/insights",
       cta: "Open insights",
     });
   }

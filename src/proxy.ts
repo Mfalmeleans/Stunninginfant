@@ -1,10 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ADMIN_COOKIE, adminConfigured, verifySession } from "@/lib/social/auth";
+const PAYLOAD_COOKIE = "payload-token";
 
 /**
  * The social desk and the connect routes behind one signed cookie.
  *
- * - /admin/social/*        browser pages; sent to the door when locked
+ * - /desk/*        browser pages; sent to the door when locked
  * - /api/social/meta/*     OAuth start + callback (same browser holds the cookie)
  * - /api/social/threads/*  same
  * - /api/social/linkedin/* same
@@ -15,7 +16,7 @@ import { ADMIN_COOKIE, adminConfigured, verifySession } from "@/lib/social/auth"
  * the networks fetch from it.
  */
 
-const PUBLIC_PATHS = ["/admin/social/login"];
+const PUBLIC_PATHS = ["/desk/login", "/desk/handoff"];
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -25,10 +26,18 @@ export async function proxy(request: NextRequest) {
   }
 
   const configured = adminConfigured();
-  const allowed =
+  const deskSession =
     configured && (await verifySession(request.cookies.get(ADMIN_COOKIE)?.value));
+  if (deskSession) return NextResponse.next();
 
-  if (allowed) return NextResponse.next();
+  // A CMS login is a valid key too. Its JWT is verified by Payload itself in
+  // /desk/handoff, which mints the desk cookie; the proxy only forwards there.
+  const cmsCookie = request.cookies.get(PAYLOAD_COOKIE)?.value;
+  if (cmsCookie && pathname !== "/desk/handoff") {
+    const handoff = new URL("/desk/handoff", request.nextUrl);
+    handoff.searchParams.set("next", `${pathname}${search}`);
+    return NextResponse.redirect(handoff);
+  }
 
   // API callers get a plain refusal; browsers are sent to the door.
   if (pathname.startsWith("/api/")) {
@@ -39,7 +48,7 @@ export async function proxy(request: NextRequest) {
   }
 
   const url = request.nextUrl.clone();
-  url.pathname = "/admin/social/login";
+  url.pathname = "/desk/login";
   url.search = "";
   if (configured) url.searchParams.set("next", `${pathname}${search}`);
   return NextResponse.redirect(url);
@@ -47,7 +56,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/admin/social/:path*",
+    "/desk/:path*",
     "/api/social/meta/:path*",
     "/api/social/threads/:path*",
     "/api/social/linkedin/:path*",

@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   const expected = jar.get("threads_oauth_state")?.value;
 
   const back = (query: string) =>
-    NextResponse.redirect(new URL(`/admin/social?${query}`, url.origin));
+    NextResponse.redirect(new URL(`/desk?${query}`, url.origin));
 
   if (denied) return back(`error=${encodeURIComponent(denied)}`);
   if (!code || !state || !expected || state !== expected) {

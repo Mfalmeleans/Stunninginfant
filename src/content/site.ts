@@ -145,36 +145,36 @@ export const sections: SectionShell[] = [
     id: "transformation",
     label: "Transformation",
     title: "The same business, before and after.",
-    lede: "Paper processes turned into a management system. A basic website turned into a refined digital experience. Manual operations turned into an automated workflow. Four comparisons, dragged by hand, built as coded interfaces rather than screenshots.",
-    pending: "Phase 3 builds the slider, Phase 4 supplies the four examples",
+    lede: "Paper processes turned into a management system. A basic website turned into a refined digital experience. Manual operations turned into an automated workflow.",
+    pending: "",
   },
   {
     id: "about",
     label: "About",
     title: "A builder who understands the business behind the build.",
     lede: "Software, digital products, business strategy, marketing, digital transformation, youth technology training, programme leadership and community development. One practice, not a list of jobs.",
-    pending: "Portrait, biography and CV from you",
+    pending: "",
   },
   {
     id: "services",
     label: "Services",
     title: "Two divisions, one outcome.",
-    lede: "Technology and digital builds the thing. Business and strategy makes it worth building. Eleven services across the two, each opening into a line of detail and an enquiry link.",
-    pending: "Phase 4 writes the service detail copy",
+    lede: "Technology and digital builds the thing. Business and strategy makes it worth building. Every service below opens into a line of detail, and each one can carry an enquiry.",
+    pending: "",
   },
   {
     id: "work",
     label: "Selected work",
     title: "Five projects, told properly.",
     lede: "Edulink360, Mackeldi Corporation, Hospitality Loop, Serenity Beacon Trust and the Tana River Excellence Awards. Each case study covers the introduction, the challenge, the approach and the solution delivered.",
-    pending: "Screenshots, roles, technologies and links per project",
+    pending: "",
   },
   {
     id: "experience",
     label: "Experience",
     title: "A timeline of building, training and programmes.",
     lede: "Technology work, programme management, training, business development, entrepreneurship and community impact, in the order it happened.",
-    pending: "Milestone dates and detail",
+    pending: "",
   },
   {
     id: "lab",
@@ -186,9 +186,9 @@ export const sections: SectionShell[] = [
   {
     id: "credibility",
     label: "Credibility",
-    title: "Only what can be verified.",
-    lede: "Organisations, collaborations, certifications and industry experience. Testimonials stay hidden until real quotes exist, which is the honest way to do it.",
-    pending: "Certifications, partnerships and verified testimonials",
+    title: "Work that speaks for itself.",
+    lede: "The organisations I have worked with, the certifications behind the work, and what clients say when they are happy to be quoted.",
+    pending: "",
   },
   {
     id: "contact",
@@ -207,6 +207,8 @@ export const sections: SectionShell[] = [
  */
 export const contactLinks = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
+  phone: null,
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? null,
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? null,
+  socials: [] as { label: string; url: string }[],
 } as const;

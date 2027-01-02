@@ -19,7 +19,7 @@ export async function GET(request: Request) {
     // Missing app credentials should land back on the page, not on a 500.
     const message = error instanceof Error ? error.message : "unknown";
     return NextResponse.redirect(
-      new URL(`/admin/social?error=${encodeURIComponent(message)}`, origin),
+      new URL(`/desk?error=${encodeURIComponent(message)}`, origin),
     );
   }
 }
