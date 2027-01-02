@@ -35,7 +35,15 @@ export default function TopBar() {
       <Suspense fallback={<div className="h-9 w-9" />}>
         <Bell />
       </Suspense>
-      <div className="ml-auto hidden items-center gap-2.5 sm:flex">
+      <div className="ml-auto flex items-center gap-3">
+        <a
+          href="/admin"
+          className="rounded-lg border border-hairline px-3 py-1.5 text-[11px] text-ink-dim transition-colors hover:text-ink"
+        >
+          CMS
+        </a>
+      </div>
+      <div className="hidden items-center gap-2.5 sm:flex">
         <span className="grid h-8 w-8 place-items-center rounded-full bg-violet/20 text-[11px] font-semibold text-violet">SI</span>
         <span className="leading-tight">
           <span className="block text-[12px] font-semibold">Stunning Infant</span>

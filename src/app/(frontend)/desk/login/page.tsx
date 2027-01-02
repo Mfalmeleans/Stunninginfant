@@ -12,6 +12,7 @@ async function Lock({ searchParams }: { searchParams: Promise<{ next?: string }>
   const configured = adminConfigured();
   const { next } = await searchParams;
 
+
   return (
     <>
       <p className="eyebrow">Studio · Social</p>

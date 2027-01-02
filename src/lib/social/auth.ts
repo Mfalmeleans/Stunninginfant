@@ -12,13 +12,18 @@ export const SESSION_SECONDS = 12 * 60 * 60;
 
 const encoder = new TextEncoder();
 
+/**
+ * The desk password is optional once the CMS is running: a CMS login can open
+ * the desk, and the session key then comes from PAYLOAD_SECRET. Setting
+ * ADMIN_PASSWORD keeps the standalone password door working as a fallback.
+ */
 export function adminConfigured(): boolean {
-  return Boolean(process.env.ADMIN_PASSWORD?.trim());
+  return Boolean(process.env.ADMIN_PASSWORD?.trim() || process.env.PAYLOAD_SECRET?.trim());
 }
 
 function secret(): string {
-  const value = process.env.ADMIN_PASSWORD?.trim();
-  if (!value) throw new Error("ADMIN_PASSWORD is not set");
+  const value = process.env.ADMIN_PASSWORD?.trim() || process.env.PAYLOAD_SECRET?.trim();
+  if (!value) throw new Error("Neither ADMIN_PASSWORD nor PAYLOAD_SECRET is set");
   return value;
 }
 

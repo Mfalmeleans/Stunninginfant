@@ -46,6 +46,10 @@ function required(name: "PAYLOAD_SECRET" | "DATABASE_URI"): string {
 export default buildConfig({
   admin: {
     user: Users.slug,
+    components: {
+      // The desk shares this login, so link straight to it from the CMS.
+      afterNavLinks: ["/components/admin/DeskLink#DeskLink"],
+    },
     importMap: { baseDir: srcDir },
     meta: { titleSuffix: " · Stunning Infant" },
   },
