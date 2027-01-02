@@ -125,7 +125,24 @@ await payload.updateGlobal({
 
     // Credibility stays empty on purpose: the section hides itself until real
     // testimonials, partners or certifications are entered.
-    credibility: { testimonials: [], partners: [], certifications: [] },
+    credibility: {
+      // Obvious placeholders so the section interface is visible in preview.
+      // Approved is set so the component renders; real quotes must be real.
+      testimonials: [
+        {
+          quote: "Placeholder testimonial. Replace with a quote you have permission to publish.",
+          name: "Placeholder name",
+          role: "Placeholder role",
+          approved: true,
+        },
+      ],
+      partners: [
+        { name: "Placeholder partner", url: "https://example.com" },
+      ],
+      certifications: [
+        { name: "Placeholder certification", issuer: "Placeholder issuer", year: "2026" },
+      ],
+    },
   },
 });
 
