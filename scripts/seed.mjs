@@ -102,9 +102,13 @@ for (const [index, project] of showcase.entries()) {
         where: { filename: { equals: filename } },
         limit: 1,
       });
-      if (already.docs[0]) {
+      // A media row whose file no longer exists (a host with no disk, or a
+      // move to object storage) has to be re-uploaded, not reused.
+      const refresh = process.env.SEED_REFRESH_MEDIA === "1";
+      if (already.docs[0] && !refresh) {
         coverId = already.docs[0].id;
       } else {
+        if (already.docs[0]) await payload.delete({ collection: "media", id: already.docs[0].id });
         const media = await payload.create({
           collection: "media",
           data: { alt: project.cover.alt },
