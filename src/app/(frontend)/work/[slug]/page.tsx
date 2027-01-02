@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import CoverImage from "@/components/work/CoverImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getNextProject, getProject, getShowcase } from "@/lib/cms/content";
@@ -93,9 +93,10 @@ export default async function CaseStudy({ params }: Params) {
                 }}
               />
               <div className="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_50px_140px_-70px_rgba(0,0,0,0.95)]">
-                <Image
+                <CoverImage
                   src={project.cover.src}
                   alt={project.cover.alt}
+                  slug={project.slug}
                   width={project.cover.width ?? 1600}
                   height={project.cover.height ?? 900}
                   priority
@@ -210,12 +211,11 @@ export default async function CaseStudy({ params }: Params) {
                         : "relative aspect-[16/9] overflow-hidden rounded-2xl border border-hairline"
                   }
                 >
-                  <Image
+                  <CoverImage
                     src={image.src}
                     alt={image.alt}
-                    fill
+                    slug={project.slug}
                     sizes="(max-width: 1024px) 100vw, 70vw"
-                    className="object-cover"
                   />
                   {image.caption && (
                     <figcaption className="mt-3 text-[11px] text-ink-dim">{image.caption}</figcaption>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import CoverImage from "./CoverImage";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -427,12 +428,11 @@ export default function ProjectCarousel({ projects }: { projects?: ShowcaseProje
                   >
                     <span className="carousel-art">
                       {project.cover ? (
-                        <Image
+                        <CoverImage
                           src={project.cover.src}
                           alt={project.cover.alt}
-                          fill
+                          slug={project.slug}
                           sizes="(max-width: 640px) 66vw, 380px"
-                          className="object-cover"
                         />
                       ) : (
                         <>

@@ -1,5 +1,6 @@
 import path from "node:path";
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { resendAdapter } from "@payloadcms/email-resend";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
@@ -54,6 +55,19 @@ export default buildConfig({
     meta: { titleSuffix: " · Stunning Infant" },
   },
   collections: [Users, Media, Projects, Enquiries],
+  /**
+   * A VPS has a disk, so uploads stay in MEDIA_DIR and the nightly backup has
+   * one folder to archive. A serverless host has no disk: when a blob token is
+   * present, uploads go to object storage instead. Nothing changes locally.
+   */
+  plugins: process.env.BLOB_READ_WRITE_TOKEN
+    ? [
+        vercelBlobStorage({
+          collections: { media: true },
+          token: process.env.BLOB_READ_WRITE_TOKEN,
+        }),
+      ]
+    : [],
   globals: [SiteSettings, HomePage],
   editor: lexicalEditor(),
   // Password resets and admin notices go through the same Resend key as the
