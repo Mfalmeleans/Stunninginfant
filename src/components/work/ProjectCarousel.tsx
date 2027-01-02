@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { showcase as showcaseFallback, type ShowcaseProject } from "@/content/projects";
+import { showcase } from "@/content/projects";
+import type { ShowcaseProject } from "@/content/projects";
 
 /**
  * Five projects on a cylinder inside a perspective stage.
@@ -15,6 +16,8 @@ import { showcase as showcaseFallback, type ShowcaseProject } from "@/content/pr
  * throw carries its momentum and settles instead of stopping dead.
  */
 
+const DEFAULT_COUNT = showcase.length;
+const DEFAULT_STEP = 360 / DEFAULT_COUNT;
 const DEG_PER_PX = 0.26;
 const AUTOPLAY_MS = 6200;
 const IDLE_MS = 5200;
@@ -24,13 +27,14 @@ const CLICK_GRACE = 350;
 /** Signed shortest angle, -180 to 180. */
 const wrap = (deg: number) => (((deg + 180) % 360) + 360) % 360 - 180;
 
-const indexAt = (angle: number, count: number, step: number) =>
+const indexAt = (angle: number, step = DEFAULT_STEP, count = DEFAULT_COUNT) =>
   ((Math.round(-angle / step) % count) + count) % count;
 
-export default function ProjectCarousel({ projects = showcaseFallback }: { projects?: ShowcaseProject[] } = {}) {
-  const list = projects;
-  const COUNT = list.length;
-  const STEP = COUNT > 0 ? 360 / COUNT : 360;
+export default function ProjectCarousel({ projects }: { projects?: ShowcaseProject[] } = {}) {
+  // Content arrives from the CMS; the bundled showcase is the fallback.
+  const items = projects && projects.length > 0 ? projects : showcase;
+  const COUNT = items.length || DEFAULT_COUNT;
+  const STEP = 360 / COUNT;
   const stage = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLUListElement>(null);
 
@@ -122,7 +126,7 @@ export default function ProjectCarousel({ projects = showcaseFallback }: { proje
 
       paint();
 
-      const next = indexAt(angle.current, COUNT, STEP);
+      const next = indexAt(angle.current);
       if (next !== active.current) {
         active.current = next;
         setIndex(next);
@@ -250,7 +254,7 @@ export default function ProjectCarousel({ projects = showcaseFallback }: { proje
 
   useEffect(() => {
     const el = stage.current;
-    if (el) el.style.setProperty("--accent", list[index].accent);
+    if (el) el.style.setProperty("--accent", items[index].accent);
   }, [index]);
 
   /** Horizontal wheel turns the ring; vertical wheel keeps scrolling the page. */
@@ -403,7 +407,7 @@ export default function ProjectCarousel({ projects = showcaseFallback }: { proje
           <span aria-hidden className="carousel-floor" />
 
           <ul ref={ring} className="carousel-ring">
-            {list.map((project, i) => (
+            {items.map((project, i) => (
               <li
                 key={project.slug}
                 className="carousel-slot"
@@ -502,7 +506,7 @@ export default function ProjectCarousel({ projects = showcaseFallback }: { proje
         </div>
 
         <div className="carousel-group" role="tablist" aria-label="Choose a project">
-          {list.map((project, i) => (
+          {items.map((project, i) => (
             <button
               key={project.slug}
               type="button"
@@ -542,7 +546,7 @@ export default function ProjectCarousel({ projects = showcaseFallback }: { proje
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {`${list[index].name}, project ${index + 1} of ${COUNT}`}
+        {`${items[index].name}, project ${index + 1} of ${COUNT}`}
       </p>
     </div>
   );

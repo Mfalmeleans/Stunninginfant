@@ -1,0 +1,14 @@
+name: Publish due social posts
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run /api/social/run
+        run: >-
+          curl -fsS --max-time 60 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+          https://stunninginfant.vercel.app/api/social/run

@@ -3,22 +3,27 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { nav as navFallback, site as siteFallback } from "@/content/site";
+import { nav as navStatic, site as siteStatic } from "@/content/site";
+import type { NavItem } from "@/content/site";
+import { useInfant } from "@/components/infant/InfantProvider";
 
-const sectionIds = navFallback
+const sectionIds = navStatic
   .map((item) => item.href.split("#")[1])
   .filter((id): id is string => Boolean(id));
 
 export default function SiteNav({
-  nav = navFallback,
-  site = siteFallback,
+  nav: navProp,
+  site: siteProp,
 }: {
-  nav?: { label: string; href: string }[];
-  site?: { name: string; role?: string; location?: string };
+  nav?: NavItem[];
+  site?: { name: string; owner: string; role: string; location: string };
 } = {}) {
+  const nav = navProp && navProp.length > 0 ? navProp : navStatic;
+  const site = siteProp ?? siteStatic;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
+  const infant = useInfant();
   const closeRef = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
 
@@ -141,12 +146,13 @@ export default function SiteNav({
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/#contact"
+            <button
+              type="button"
+              onClick={() => infant.open()}
               className="btn btn-primary hidden !px-4 !py-2 !text-[12.5px] sm:inline-flex"
             >
               Start a project
-            </Link>
+            </button>
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -218,13 +224,16 @@ export default function SiteNav({
               </ul>
 
               <div className="mt-10 pb-10">
-                <Link
-                  href="/#contact"
-                  onClick={() => setOpen(false)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    infant.open();
+                  }}
                   className="btn btn-primary w-full justify-center"
                 >
                   Start a project
-                </Link>
+                </button>
                 <p className="mt-6 text-[12px] leading-relaxed text-ink-dim">
                   {site.role} · {site.location}
                 </p>

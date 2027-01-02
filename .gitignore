@@ -1,59 +1,47 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
+!.env.example
 !.yarn/patches
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-.data/
-
-# Uploaded media and the local database
-media/
-
-# Payload CLI bundle
-.payload-build/
-backups/
-
 # Database dumps and backup archives: these belong outside the repository.
+# Payload CLI bundle
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Uploaded media and the local database
+# debug
+# dependencies
+# env files (can opt-in for committing if needed)
+# misc
+# next.js
+# production
+# testing
+# typescript
+# vercel
+*.dump
+*.pem
 *.sql
 *.sql.gz
-*.dump
 *.tar
 *.tar.gz
 *.tgz
+*.tsbuildinfo
 *.zip
+.DS_Store
+.data/
+.env*
+.payload-build/
+.pnp.*
+.pnpm-debug.log*
+.vercel
+.yarn/*
+/.next/
+/.pnp
+/build
+/coverage
+/node_modules
+/out/
+backups/
+media/
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

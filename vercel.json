@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/social/insights/run", "schedule": "0 2 * * *" }
+  ]
+}
