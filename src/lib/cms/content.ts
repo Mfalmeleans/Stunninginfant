@@ -95,8 +95,18 @@ const ENQUIRY_OPTIONS_FALLBACK = [
   "Something else",
 ];
 
+/**
+ * The CMS is optional at build time. Without a reachable database the site
+ * falls back to the bundled copy instead of failing the build, which is what
+ * lets a preview deploy without a database attached.
+ */
 async function payloadClient() {
-  return getPayload({ config });
+  try {
+    return await getPayload({ config });
+  } catch (error) {
+    console.error("[cms] unavailable, using the bundled content", error);
+    return null;
+  }
 }
 
 export async function getSiteContent(): Promise<SiteContent> {
@@ -104,6 +114,21 @@ export async function getSiteContent(): Promise<SiteContent> {
   cacheTag("content");
 
   const payload = await payloadClient();
+  if (!payload) {
+    return {
+      site: { ...siteFallback },
+      nav: navFallback,
+      hero: { ...heroFallback, heading: [...heroFallback.heading] },
+      services: servicesFallback,
+      sections: sectionsFallback,
+      comparisons: [],
+      about: emptyAbout,
+      divisions: [],
+      milestones: [],
+      labItems: [],
+      credibility: emptyCredibility,
+    };
+  }
   const [settings, home] = await Promise.all([
     payload.findGlobal({ slug: "site-settings", depth: 1 }).catch(() => null),
     payload.findGlobal({ slug: "home-page", depth: 1 }).catch(() => null),
@@ -175,6 +200,7 @@ export async function getShowcase(): Promise<ShowcaseProject[]> {
 
   try {
     const payload = await payloadClient();
+    if (!payload) return [];
     const result = await payload.find({
       collection: "projects",
       depth: 2,
@@ -212,7 +238,9 @@ export async function getContactDestinations(): Promise<ContactDestinations> {
   cacheTag("content");
 
   const payload = await payloadClient();
-  const settings: any = await payload.findGlobal({ slug: "site-settings", depth: 0 }).catch(() => null);
+  const settings: any = payload
+    ? await payload.findGlobal({ slug: "site-settings", depth: 0 }).catch(() => null)
+    : null;
   const socials = Array.isArray(settings?.socials)
     ? settings.socials
         .map((row: any) => ({ label: String(row?.label ?? "").trim(), url: String(row?.url ?? "").trim() }))
@@ -233,6 +261,7 @@ export async function getEnquiryOptions(): Promise<string[]> {
 
   try {
     const payload = await payloadClient();
+    if (!payload) return ENQUIRY_OPTIONS_FALLBACK;
     const settings: any = await payload.findGlobal({ slug: "site-settings", depth: 0 });
     const rows = Array.isArray(settings?.contactServices) ? settings.contactServices : [];
     const options = rows.map((row: any) => String(row?.option ?? "").trim()).filter(Boolean);
