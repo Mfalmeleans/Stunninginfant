@@ -3,6 +3,7 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import { headers } from "next/headers";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { getPayload } from "payload";
 import config from "@payload-config";
 
@@ -148,6 +149,10 @@ async function deliver(record: Enquiry): Promise<Delivery> {
  * costs a notification, never the enquiry itself. The record is then marked
  * with what happened to the email.
  */
+/** A coarse fingerprint: enough to spot abuse, useless for identifying anyone. */
+const fingerprint = (value: string) =>
+  createHash("sha256").update(value).digest("hex").slice(0, 12);
+
 async function saveEnquiry(record: Enquiry, address: string): Promise<string | null> {
   try {
     const payload = await getPayload({ config });
@@ -162,7 +167,7 @@ async function saveEnquiry(record: Enquiry, address: string): Promise<string | n
         status: "new",
         delivery: "pending",
         source: record.source,
-        receivedFrom: address,
+        receivedFrom: fingerprint(address),
       },
     });
     return String(saved.id);

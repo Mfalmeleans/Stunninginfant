@@ -1,5 +1,6 @@
 import path from "node:path";
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { resendAdapter } from "@payloadcms/email-resend";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
 import sharp from "sharp";
@@ -51,6 +52,16 @@ export default buildConfig({
   collections: [Users, Media, Projects, Enquiries],
   globals: [SiteSettings, HomePage],
   editor: lexicalEditor(),
+  // Password resets and admin notices go through the same Resend key as the
+  // contact form. Without a key Payload logs the message instead, which is what
+  // local work wants.
+  email: process.env.RESEND_API_KEY
+    ? resendAdapter({
+        apiKey: process.env.RESEND_API_KEY,
+        defaultFromAddress: process.env.CONTACT_FROM_EMAIL ?? "website@stunninginfant.com",
+        defaultFromName: "Stunning Infant",
+      })
+    : undefined,
   secret: required("PAYLOAD_SECRET"),
   typescript: { outputFile: path.resolve(srcDir, "payload-types.ts") },
   db: postgresAdapter({
